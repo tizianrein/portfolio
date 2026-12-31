@@ -22,6 +22,7 @@ index.html              the whole site (layout, styles, script)
 projekte.js             all content: projects, texts, CV (edit this)
 bildmasse.js            image sizes and web versions (generated)
 projects/<address>/     one page per project (generated)
+impressum/, datenschutz/  legal notice and privacy policy, German and English (edit by hand)
 404.html                fallback page, also resolves old or unknown project addresses (generated)
 sitemap.xml             sitemap including all project pages and images (generated)
 images/projects/        original project images

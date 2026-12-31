@@ -606,6 +606,12 @@
     .zaehler{background:#fff;mix-blend-mode:difference}
   }
   body[data-ansicht="info"] .zaehler{display:none}
+  /* Impressum und Datenschutz: am Rechner klein unten rechts, auf dem Telefon
+     im Menü. Auf der Info-Seite stehen sie bei den Links. Weißer Grund, damit
+     sie auf jedem Bild lesbar bleiben. */
+  .recht{position:fixed;z-index:21;right:0;bottom:0;display:flex;gap:1em;padding:5px var(--rand) 8px 10px;font-size:var(--klein);line-height:1.25;background:var(--paper)}
+  body[data-ansicht="info"] .recht{display:none}
+  .kopf .nur-mobil{display:none}
 
   /* Endlos-Streifen (Startseite und Projektseite): natives seitliches
      Scrollen, damit Telefone ihren eigenen Schwung behalten */
@@ -708,6 +714,8 @@
     /* Menü: oben rechts, klappt rechtsbündig untereinander auf und schiebt
        die Seite um genau diese Höhe nach unten */
     .menu-knopf{display:block;pointer-events:auto}
+    .recht{display:none}
+    .kopf .nur-mobil{display:block;font-size:var(--titel)}
     /* Kopfzeile ohne weißen Balken: Name und Menü sind wie der Zähler
        Fenster auf den umgekehrten Hintergrund. Die echten Links bleiben
        darunter unsichtbar und klickbar. */
@@ -784,9 +792,12 @@
     <a href="#info" id="kAbout">Info</a>
     <a href="mailto:mail@tizianrein.de" id="kKontakt">Kontakt</a>
     <button class="sprache">DE / EN</button>
+    <a class="nur-mobil" href="impressum/" data-recht="impressum">Impressum</a>
+    <a class="nur-mobil" href="datenschutz/" data-recht="datenschutz">Datenschutz</a>
   </nav>
   <button class="menu-knopf" id="menuKnopf" aria-expanded="false">Menü</button>
 </header>
+<nav class="recht" aria-label="Rechtliches"><a href="impressum/" data-recht="impressum">Impressum</a><a href="datenschutz/" data-recht="datenschutz">Datenschutz</a></nav>
 <!-- Zähler unten in der Mitte, Farbe wird gegen das Bild dahinter invertiert -->
 <div class="zaehler" id="zaehler" aria-hidden="true"></div>
 <div class="kopf-invers" id="kopfInvers" aria-hidden="true"></div>
@@ -1237,8 +1248,8 @@
 let LANG="de";
 try{const g=localStorage.getItem("tr_lang");if(g==="de"||g==="en")LANG=g;}catch(e){}
 const TXT={
-  de:{ansehen:"Projekt ansehen →",weiter:"Nächstes Projekt",mehr:"Mehr erfahren →",mail:"E-Mail",index:"Projekte",about:"Info",kontakt:"Kontakt"},
-  en:{ansehen:"View project →",weiter:"Next project",mehr:"Read more →",mail:"Email",index:"Projects",about:"Info",kontakt:"Contact"}
+  de:{ansehen:"Projekt ansehen →",weiter:"Nächstes Projekt",mehr:"Mehr erfahren →",mail:"E-Mail",index:"Projekte",about:"Info",kontakt:"Kontakt",impressum:"Impressum",datenschutz:"Datenschutz"},
+  en:{ansehen:"View project →",weiter:"Next project",mehr:"Read more →",mail:"Email",index:"Projects",about:"Info",kontakt:"Contact",impressum:"Legal notice",datenschutz:"Privacy"}
 };
 const KONTAKT=[
   ["Instagram","https://www.instagram.com/tizianrein/"],
@@ -1769,7 +1780,8 @@ function baueInfo(){
   zeigeStand();
   document.getElementById("fLinks").innerHTML=
     `<a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a>`+
-    KONTAKT.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+    KONTAKT.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join("")+
+    ["impressum","datenschutz"].map(k=>`<a href="${k}/">${TXT[LANG][k]}</a>`).join("");
 }
 
 /* ---------- Menü (Telefon) ---------- */
@@ -1804,6 +1816,7 @@ function sprache(){
   document.getElementById("kIndex").textContent=TXT[LANG].index;
   document.getElementById("kAbout").textContent=TXT[LANG].about;
   document.getElementById("kKontakt").textContent=TXT[LANG].kontakt;
+  document.querySelectorAll("[data-recht]").forEach(a=>a.textContent=TXT[LANG][a.dataset.recht]);
   if(document.body.classList.contains("menu-offen")){menuKnopf.textContent=MENU[LANG][1];}
   else menuKnopf.textContent=MENU[LANG][0];
   kopfInvers();

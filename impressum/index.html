@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum — Tizian Rein</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.tizianrein.de/impressum/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root{--ink:#101010;--paper:#fff;--accent:#d40000;
+    --gross:clamp(30px,3.3vw,48px);--text:clamp(19px,1.45vw,23px);--klein:15px;--rand:12px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+  body{font-family:"Times New Roman",Times,serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .kopf{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;
+    padding:6px var(--rand) 0;font-size:var(--gross);line-height:1.15}
+  .kopf nav{display:flex;gap:.6em;align-items:baseline}
+  @media (hover:hover){a:hover,button:hover{color:var(--accent);font-style:italic}}
+  main{max-width:46em;padding:60px var(--rand) 80px;font-size:var(--text);line-height:1.27}
+  h1{font-size:var(--gross);font-weight:400;line-height:1.1;margin:0 0 .7em}
+  h2{font-size:inherit;font-weight:400;font-style:italic;margin:1.6em 0 .3em}
+  p{margin:0 0 .8em;overflow-wrap:break-word}
+  main p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+  .fuss{padding:0 var(--rand) 24px;font-size:var(--klein);display:flex;gap:1.2em}
+  .fuss [aria-current]{text-decoration:underline;text-underline-offset:.15em}
+  /* Mit Skript steht nur die gewählte Sprache da, ohne Skript beide */
+  html[data-l="de"] [lang="en"],html[data-l="en"] [lang="de"]{display:none}
+  .sprache{display:none}
+  html[data-l] .sprache{display:inline}
+  @media (max-width:759px){
+    :root{--gross:26px;--text:17px;--rand:10px}
+    .kopf .weg{display:none}
+    main{padding-top:36px}
+  }
+</style>
+<script>
+/* Gleiche Sprachwahl wie auf der übrigen Seite (tr_lang) */
+let L="de";try{if(localStorage.getItem("tr_lang")==="en")L="en";}catch(e){}
+function setzeSprache(){
+  document.documentElement.dataset.l=L;
+  document.title=(L==="de"?"Impressum":"Legal notice")+" — Tizian Rein";
+}
+setzeSprache();
+</script>
+</head>
+<body>
+<header class="kopf">
+  <a href="../">Tizian Rein</a>
+  <nav>
+    <a class="weg" href="../"><span lang="de">Projekte</span> <span lang="en">Projects</span></a>
+    <a class="weg" href="../#info">Info</a>
+    <a class="weg" href="mailto:mail@tizianrein.de"><span lang="de">Kontakt</span> <span lang="en">Contact</span></a>
+    <button class="sprache" type="button" aria-label="Deutsch / English">DE / EN</button>
+  </nav>
+</header>
+<main>
+<article lang="de">
+<h1>Impressum</h1>
+<p>Tizian Rein<br>
+Karl-Broel-Str. 13<br>
+53604 Bad Honnef<br>
+Deutschland</p>
+<p>Telefon: <a href="tel:+4915751156950">+49 157 51156950</a><br>
+E-Mail: <a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a></p>
+<p>Verantwortlich für den Inhalt: Tizian Rein, Anschrift wie oben</p>
+</article>
+<article lang="en">
+<h1>Legal notice</h1>
+<p>Tizian Rein<br>
+Karl-Broel-Str. 13<br>
+53604 Bad Honnef<br>
+Germany</p>
+<p>Phone: <a href="tel:+4915751156950">+49 157 51156950</a><br>
+Email: <a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a></p>
+<p>Responsible for content: Tizian Rein, address as above</p>
+</article>
+</main>
+<footer class="fuss">
+  <a href="../impressum/" aria-current="page"><span lang="de">Impressum</span> <span lang="en">Legal notice</span></a>
+  <a href="../datenschutz/"><span lang="de">Datenschutz</span> <span lang="en">Privacy</span></a>
+</footer>
+<script>
+document.querySelector(".sprache").addEventListener("click",()=>{
+  L=L==="de"?"en":"de";
+  try{localStorage.setItem("tr_lang",L);}catch(e){}
+  setzeSprache();
+});
+</script>
+</body>
+</html>

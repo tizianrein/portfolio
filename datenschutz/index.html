@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutzerklärung — Tizian Rein</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.tizianrein.de/datenschutz/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root{--ink:#101010;--paper:#fff;--accent:#d40000;
+    --gross:clamp(30px,3.3vw,48px);--text:clamp(19px,1.45vw,23px);--klein:15px;--rand:12px}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--paper)}
+  body{font-family:"Times New Roman",Times,serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+  .kopf{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;
+    padding:6px var(--rand) 0;font-size:var(--gross);line-height:1.15}
+  .kopf nav{display:flex;gap:.6em;align-items:baseline}
+  @media (hover:hover){a:hover,button:hover{color:var(--accent);font-style:italic}}
+  main{max-width:46em;padding:60px var(--rand) 80px;font-size:var(--text);line-height:1.27}
+  h1{font-size:var(--gross);font-weight:400;line-height:1.1;margin:0 0 .7em}
+  h2{font-size:inherit;font-weight:400;font-style:italic;margin:1.6em 0 .3em}
+  p{margin:0 0 .8em;overflow-wrap:break-word}
+  main p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}
+  .fuss{padding:0 var(--rand) 24px;font-size:var(--klein);display:flex;gap:1.2em}
+  .fuss [aria-current]{text-decoration:underline;text-underline-offset:.15em}
+  /* Mit Skript steht nur die gewählte Sprache da, ohne Skript beide */
+  html[data-l="de"] [lang="en"],html[data-l="en"] [lang="de"]{display:none}
+  .sprache{display:none}
+  html[data-l] .sprache{display:inline}
+  @media (max-width:759px){
+    :root{--gross:26px;--text:17px;--rand:10px}
+    .kopf .weg{display:none}
+    main{padding-top:36px}
+  }
+</style>
+<script>
+/* Gleiche Sprachwahl wie auf der übrigen Seite (tr_lang) */
+let L="de";try{if(localStorage.getItem("tr_lang")==="en")L="en";}catch(e){}
+function setzeSprache(){
+  document.documentElement.dataset.l=L;
+  document.title=(L==="de"?"Datenschutzerklärung":"Privacy policy")+" — Tizian Rein";
+}
+setzeSprache();
+</script>
+</head>
+<body>
+<header class="kopf">
+  <a href="../">Tizian Rein</a>
+  <nav>
+    <a class="weg" href="../"><span lang="de">Projekte</span> <span lang="en">Projects</span></a>
+    <a class="weg" href="../#info">Info</a>
+    <a class="weg" href="mailto:mail@tizianrein.de"><span lang="de">Kontakt</span> <span lang="en">Contact</span></a>
+    <button class="sprache" type="button" aria-label="Deutsch / English">DE / EN</button>
+  </nav>
+</header>
+<main>
+<article lang="de">
+<h1>Datenschutzerklärung</h1>
+<p>Diese Webseite setzt keine Cookies, misst keine Zugriffe und enthält keine Werbung. Personenbezogene Daten werden nur in den folgenden Fällen verarbeitet.</p>
+<h2>Verantwortlicher</h2>
+<p>Tizian Rein<br>
+Karl-Broel-Str. 13<br>
+53604 Bad Honnef<br>
+Deutschland<br>
+E-Mail: <a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a></p>
+<h2>Hosting</h2>
+<p>Die Webseite liegt bei GitHub Pages, einem Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf erfasst GitHub die IP-Adresse und speichert sie aus Sicherheitsgründen. Technisch werden dabei auch Angaben wie Zeitpunkt, aufgerufene Seite und Browser übermittelt. Ich selbst habe keinen Zugriff auf diese Protokolle. Eine feste Speicherdauer nennt GitHub dafür nicht.</p>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist der sichere und zuverlässige Betrieb der Webseite. Die Daten können in die USA übertragen werden. Näheres, auch zu den Grundlagen der Übertragung, steht in der <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+<h2>Sprachwahl</h2>
+<p>Wer zwischen Deutsch und Englisch umschaltet, speichert diese Wahl im eigenen Browser (Local Storage, Eintrag „tr_lang“). Der Eintrag enthält nur „de“ oder „en“, wird nicht an mich übertragen und bleibt, bis er im Browser gelöscht wird. Er ist für die gewünschte Funktion erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).</p>
+<h2>Einzelne Seiten mit 3D-Ansichten</h2>
+<p>Einige gesonderte Projektseiten mit 3D-Ansichten laden eine Programmbibliothek (three.js) von cdnjs (Cloudflare, Inc., USA) und jsDelivr. Dabei wird die IP-Adresse an diese Anbieter übermittelt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO, mein Interesse ist die Darstellung der Modelle. Näheres steht in den Datenschutzerklärungen von <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> und <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr</a>. Die Startseite, die Infoseite und die Projektseiten unter „Projekte“ laden nichts von anderen Servern.</p>
+<h2>Kontakt per E-Mail</h2>
+<p>Wer mir schreibt, übermittelt mir seine E-Mail-Adresse und den Inhalt der Nachricht. Ich verwende beides, um die Anfrage zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn es um einen Vertrag oder dessen Anbahnung geht, sonst Art. 6 Abs. 1 lit. f DSGVO. Mein Interesse ist dann die Beantwortung der Nachricht. Das Postfach liegt bei der <a href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/" target="_blank" rel="noopener">IONOS SE</a>, Elgendorfer Straße 57, 56410 Montabaur. Ich lösche die Nachrichten, sobald sie nicht mehr gebraucht werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
+<h2>Links</h2>
+<p>Die Webseite verweist auf andere Angebote, etwa Instagram, LinkedIn, ResearchGate und ORCID. Es sind einfache Links. Daten gehen erst dann an diese Anbieter, wenn der Link angeklickt wird.</p>
+<h2>Rechte</h2>
+<p>Betroffene haben nach der DSGVO das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Eine Nachricht an <a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a> genügt.</p>
+<p><strong>Widerspruchsrecht: Gegen eine Verarbeitung nach Art. 6 Abs. 1 lit. f DSGVO kann jederzeit aus Gründen, die sich aus der besonderen Situation ergeben, Widerspruch eingelegt werden (Art. 21 DSGVO).</strong></p>
+<p>Außerdem besteht ein Beschwerderecht bei einer Datenschutzaufsichtsbehörde (Art. 77 DSGVO), zum Beispiel am eigenen Wohnort. Für mich zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen.</p>
+<p>Niemand ist verpflichtet, mir Daten zu geben. Ohne die technischen Zugriffsdaten lässt sich die Webseite aber nicht aufrufen. Eine automatisierte Entscheidungsfindung findet nicht statt.</p>
+<p>Stand: Dezember 2026</p>
+</article>
+<article lang="en">
+<h1>Privacy policy</h1>
+<p>This website sets no cookies, does not measure visits and carries no advertising. Personal data is processed only in the cases below. The German version is authoritative.</p>
+<h2>Controller</h2>
+<p>Tizian Rein<br>
+Karl-Broel-Str. 13<br>
+53604 Bad Honnef<br>
+Germany<br>
+Email: <a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a></p>
+<h2>Hosting</h2>
+<p>The website is hosted on GitHub Pages, a service of GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. When a page is opened, GitHub logs the IP address and stores it for security purposes. Details such as the time, the page requested and the browser are also transmitted for technical reasons. I have no access to these logs. GitHub does not state a fixed storage period for them.</p>
+<p>The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is the secure and reliable operation of the website. The data may be transferred to the USA. More information, including the basis for such transfers, is available in the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub privacy statement</a>.</p>
+<h2>Language setting</h2>
+<p>Switching between German and English stores that choice in your own browser (local storage, entry “tr_lang”). The entry contains only “de” or “en”, is not sent to me and remains until you delete it in the browser. It is necessary for the function you requested (Section 25(2) no. 2 TDDDG).</p>
+<h2>Individual pages with 3D views</h2>
+<p>Some separate project pages with 3D views load a software library (three.js) from cdnjs (Cloudflare, Inc., USA) and jsDelivr. This transmits the IP address to these providers. The legal basis is Art. 6(1)(f) GDPR, my interest being the display of the models. See the privacy policies of <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> and <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr</a>. The start page, the info page and the project pages under “Projects” load nothing from other servers.</p>
+<h2>Contact by email</h2>
+<p>If you write to me, I receive your email address and the content of your message. I use both to deal with your enquiry. The legal basis is Art. 6(1)(b) GDPR where a contract or its preparation is concerned, otherwise Art. 6(1)(f) GDPR, my interest being to answer your message. The mailbox is hosted by <a href="https://www.ionos.de/terms-gtc/datenschutzerklaerung/" target="_blank" rel="noopener">IONOS SE</a>, Elgendorfer Straße 57, 56410 Montabaur, Germany. I delete messages once they are no longer needed and no statutory retention periods apply.</p>
+<h2>Links</h2>
+<p>The website links to other services such as Instagram, LinkedIn, ResearchGate and ORCID. These are plain links. Data reaches those providers only when a link is clicked.</p>
+<h2>Your rights</h2>
+<p>Under the GDPR you have the right of access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18) and data portability (Art. 20). A message to <a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a> is enough.</p>
+<p><strong>Right to object: you may object at any time, on grounds relating to your particular situation, to processing based on Art. 6(1)(f) GDPR (Art. 21 GDPR).</strong></p>
+<p>You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example where you live. The authority responsible for me is the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW).</p>
+<p>You are not obliged to give me any data. Without the technical access data, however, the website cannot be opened. There is no automated decision-making.</p>
+<p>Last updated: December 2026</p>
+</article>
+</main>
+<footer class="fuss">
+  <a href="../impressum/"><span lang="de">Impressum</span> <span lang="en">Legal notice</span></a>
+  <a href="../datenschutz/" aria-current="page"><span lang="de">Datenschutz</span> <span lang="en">Privacy</span></a>
+</footer>
+<script>
+document.querySelector(".sprache").addEventListener("click",()=>{
+  L=L==="de"?"en":"de";
+  try{localStorage.setItem("tr_lang",L);}catch(e){}
+  setzeSprache();
+});
+</script>
+</body>
+</html>
