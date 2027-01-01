@@ -18,6 +18,7 @@
   .kopf{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;
     padding:6px var(--rand) 0;font-size:var(--gross);line-height:1.15}
   .kopf nav{display:flex;gap:.6em;align-items:baseline}
+  .menu-knopf{display:none}
   @media (hover:hover){a:hover,button:hover{color:var(--accent);font-style:italic}}
   main{max-width:46em;padding:60px var(--rand) 80px;font-size:var(--text);line-height:1.27}
   h1{font-size:var(--gross);font-weight:400;line-height:1.1;margin:0 0 .7em}
@@ -32,7 +33,18 @@
   html[data-l] .sprache{display:inline}
   @media (max-width:759px){
     :root{--gross:26px;--text:17px;--rand:10px}
-    .kopf .weg{display:none}
+    /* Menü wie auf der übrigen Seite: klappt rechtsbündig auf und schiebt
+       den Text nach unten. Ohne Skript bleibt es einfach offen. */
+    .kopf{position:relative;flex-wrap:wrap}
+    html[data-l] .menu-knopf{display:block}
+    html[data-l] .kopf nav{position:absolute;top:100%;right:var(--rand);
+      flex-direction:column;align-items:flex-end;gap:.35em;padding:.7em 0 .5em;
+      opacity:0;visibility:hidden;transform:translateY(-12px);
+      transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s linear .45s}
+    html[data-l].menu-offen .kopf nav{opacity:1;visibility:visible;transform:none;
+      transition:opacity .3s ease,transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s}
+    main,.fuss{transform:translateY(var(--zusatz,0px));transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+    @media (prefers-reduced-motion:reduce){html[data-l] .kopf nav,html[data-l].menu-offen .kopf nav,main,.fuss{transition:none}}
     main{padding-top:36px}
   }
 </style>
@@ -50,11 +62,12 @@ setzeSprache();
 <header class="kopf">
   <a href="../">Tizian Rein</a>
   <nav>
-    <a class="weg" href="../"><span lang="de">Projekte</span> <span lang="en">Projects</span></a>
-    <a class="weg" href="../#info">Info</a>
-    <a class="weg" href="mailto:mail@tizianrein.de"><span lang="de">Kontakt</span> <span lang="en">Contact</span></a>
+    <a href="../"><span lang="de">Projekte</span> <span lang="en">Projects</span></a>
+    <a href="../#info">Info</a>
+    <a href="mailto:mail@tizianrein.de"><span lang="de">Kontakt</span> <span lang="en">Contact</span></a>
     <button class="sprache" type="button" aria-label="Deutsch / English">DE / EN</button>
   </nav>
+  <button class="menu-knopf" type="button" aria-expanded="false">Menü</button>
 </header>
 <main>
 <article lang="de">
@@ -117,10 +130,24 @@ Email: <a href="mailto:mail@tizianrein.de">mail@tizianrein.de</a></p>
   <a href="../datenschutz/" aria-current="page"><span lang="de">Datenschutz</span> <span lang="en">Privacy</span></a>
 </footer>
 <script>
+const knopf=document.querySelector(".menu-knopf"),nav=document.querySelector(".kopf nav");
+function menu(offen){
+  const wort=L==="de"?"Menü":"Menu";
+  document.documentElement.classList.toggle("menu-offen",offen);
+  document.documentElement.style.setProperty("--zusatz",(offen?nav.offsetHeight:0)+"px");
+  knopf.textContent=offen?"×":wort;
+  knopf.setAttribute("aria-expanded",offen);
+  knopf.setAttribute("aria-label",offen?(L==="de"?"Schließen":"Close"):wort);
+}
+const istOffen=()=>document.documentElement.classList.contains("menu-offen");
+knopf.addEventListener("click",()=>menu(!istOffen()));
+matchMedia("(max-width:759px)").addEventListener("change",()=>menu(false));
+addEventListener("pageshow",()=>menu(false));
+menu(false);
 document.querySelector(".sprache").addEventListener("click",()=>{
   L=L==="de"?"en":"de";
   try{localStorage.setItem("tr_lang",L);}catch(e){}
-  setzeSprache();
+  setzeSprache();menu(istOffen());
 });
 </script>
 </body>

@@ -608,9 +608,6 @@
     .zaehler{background:#fff;mix-blend-mode:difference}
   }
   body[data-ansicht="info"] .zaehler{display:none}
-  /* Impressum und Datenschutz: am Rechner auf der Info-Seite bei den Links,
-     auf dem Telefon zusätzlich im Menü */
-  .kopf .nur-mobil{display:none}
 
   /* Endlos-Streifen (Startseite und Projektseite): natives seitliches
      Scrollen, damit Telefone ihren eigenen Schwung behalten */
@@ -716,7 +713,6 @@
     /* Menü: oben rechts, klappt rechtsbündig untereinander auf und schiebt
        die Seite um genau diese Höhe nach unten */
     .menu-knopf{display:block;pointer-events:auto}
-    .kopf .nur-mobil{display:block;font-size:var(--titel)}
     /* Kopfzeile ohne weißen Balken: Name und Menü sind wie der Zähler
        Fenster auf den umgekehrten Hintergrund. Die echten Links bleiben
        darunter unsichtbar und klickbar. */
@@ -793,8 +789,6 @@
     <a href="#info" id="kAbout">Info</a>
     <a href="mailto:mail@tizianrein.de" id="kKontakt">Kontakt</a>
     <button class="sprache">DE / EN</button>
-    <a class="nur-mobil" href="impressum/" data-recht="impressum">Impressum</a>
-    <a class="nur-mobil" href="datenschutz/" data-recht="datenschutz">Datenschutz</a>
   </nav>
   <button class="menu-knopf" id="menuKnopf" aria-expanded="false">Menü</button>
 </header>
@@ -1886,7 +1880,6 @@ function sprache(){
   document.getElementById("kIndex").textContent=TXT[LANG].index;
   document.getElementById("kAbout").textContent=TXT[LANG].about;
   document.getElementById("kKontakt").textContent=TXT[LANG].kontakt;
-  document.querySelectorAll("[data-recht]").forEach(a=>a.textContent=TXT[LANG][a.dataset.recht]);
   if(document.body.classList.contains("menu-offen")){menuKnopf.textContent=MENU[LANG][1];}
   else menuKnopf.textContent=MENU[LANG][0];
   kopfInvers();
