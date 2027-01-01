@@ -606,24 +606,8 @@
     .zaehler{background:#fff;mix-blend-mode:difference}
   }
   body[data-ansicht="info"] .zaehler{display:none}
-  /* Impressum und Datenschutz: am Rechner klein unten rechts, auf dem Telefon
-     im Menü. Auf der Info-Seite stehen sie bei den Links. Ohne Kasten: wie beim
-     Zähler kehrt die Schrift das Bild dahinter um. Der Weichzeichner mittelt
-     den Grund, damit sie auch auf unruhigen Bildern lesbar bleibt. */
-  .recht{position:fixed;z-index:21;right:0;bottom:0;display:flex;gap:.9em;padding:6px var(--rand) 8px;font-size:12px;line-height:1.25}
-  .recht::before{
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    -webkit-backdrop-filter:blur(8px) grayscale(1) invert(1) contrast(120);
-    backdrop-filter:blur(8px) grayscale(1) invert(1) contrast(120);
-    -webkit-clip-path:url(#rechtForm);clip-path:url(#rechtForm);
-  }
-  .recht a,.recht a:hover{color:transparent;font-style:normal}
-  .recht a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px}
-  @supports not ((backdrop-filter:invert(1)) or (-webkit-backdrop-filter:invert(1))){
-    .recht::before{display:none}
-    .recht a,.recht a:hover{color:var(--ink)}
-  }
-  body[data-ansicht="info"] .recht{visibility:hidden}
+  /* Impressum und Datenschutz: am Rechner auf der Info-Seite bei den Links,
+     auf dem Telefon zusätzlich im Menü */
   .kopf .nur-mobil{display:none}
 
   /* Endlos-Streifen (Startseite und Projektseite): natives seitliches
@@ -730,7 +714,6 @@
     /* Menü: oben rechts, klappt rechtsbündig untereinander auf und schiebt
        die Seite um genau diese Höhe nach unten */
     .menu-knopf{display:block;pointer-events:auto}
-    .recht{display:none}
     .kopf .nur-mobil{display:block;font-size:var(--titel)}
     /* Kopfzeile ohne weißen Balken: Name und Menü sind wie der Zähler
        Fenster auf den umgekehrten Hintergrund. Die echten Links bleiben
@@ -813,11 +796,10 @@
   </nav>
   <button class="menu-knopf" id="menuKnopf" aria-expanded="false">Menü</button>
 </header>
-<nav class="recht" aria-label="Rechtliches"><a href="impressum/" data-recht="impressum">Impressum</a><a href="datenschutz/" data-recht="datenschutz">Datenschutz</a></nav>
 <!-- Zähler unten in der Mitte, Farbe wird gegen das Bild dahinter invertiert -->
 <div class="zaehler" id="zaehler" aria-hidden="true"></div>
 <div class="kopf-invers" id="kopfInvers" aria-hidden="true"></div>
-<svg class="unsichtbar" width="0" height="0" aria-hidden="true"><clipPath id="kopfForm"></clipPath><clipPath id="rechtForm"></clipPath><clipPath id="zaehlerForm"><text id="zaehlerText" text-anchor="middle">01/12</text></clipPath></svg>
+<svg class="unsichtbar" width="0" height="0" aria-hidden="true"><clipPath id="kopfForm"></clipPath><clipPath id="zaehlerForm"><text id="zaehlerText" text-anchor="middle">01/12</text></clipPath></svg>
 
 <!-- Home -->
 <section class="ansicht" id="home" aria-label="Projekte">
@@ -1689,7 +1671,7 @@ function setzeZaehler(t,neu){
   zaehlerText.setAttribute("x",zaehler.offsetWidth/2);
   zaehlerText.setAttribute("y",(fs*.93).toFixed(1));
 }
-addEventListener("resize",()=>{setzeZaehler(zaehlerText.textContent,true);kopfInvers();rechtInvers();});
+addEventListener("resize",()=>{setzeZaehler(zaehlerText.textContent,true);kopfInvers();});
 
 /* Kopfzeile mobil: aus Name und Menü-Knopf werden Textformen für den
    Ausschnitt gebaut, an genau ihrer Stelle auf dem Bildschirm. */
@@ -1697,15 +1679,7 @@ const kopfForm=document.getElementById("kopfForm");
 const SVGNS="http://www.w3.org/2000/svg";
 function kopfInvers(){
   if(!HOCH.matches){kopfForm.replaceChildren();return;}
-  textFormen(kopfForm,[document.getElementById("kName"),document.getElementById("menuKnopf")],0,0);
-}
-/* Impressum und Datenschutz unten rechts, nur am Rechner */
-const rechtForm=document.getElementById("rechtForm");
-function rechtInvers(){
-  const nav=document.querySelector(".recht"),n=nav.getBoundingClientRect();
-  textFormen(rechtForm,nav.children,n.left,n.top);
-}
-function textFormen(form,teile,x0,y0){
+  const teile=[document.getElementById("kName"),document.getElementById("menuKnopf")];
   const neu=[];
   for(const el of teile){
     let g=el.querySelector(".grund");
@@ -1714,14 +1688,14 @@ function textFormen(form,teile,x0,y0){
     if(!r.width)continue;
     const t=document.createElementNS(SVGNS,"text");
     t.textContent=el.textContent;
-    t.setAttribute("x",(r.left-x0).toFixed(1));t.setAttribute("y",(b.top-y0).toFixed(1));
+    t.setAttribute("x",r.left.toFixed(1));t.setAttribute("y",b.top.toFixed(1));
     t.setAttribute("font-size",getComputedStyle(el).fontSize);
     t.setAttribute("font-family",'"Times New Roman",Times,serif');
     neu.push(t);
   }
-  form.replaceChildren(...neu);
+  kopfForm.replaceChildren(...neu);
 }
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{kopfInvers();rechtInvers();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>kopfInvers());
 
 function hZaehlen(){
   if(document.body.dataset.ansicht!=="home")return;
@@ -1913,7 +1887,7 @@ function sprache(){
   document.querySelectorAll("[data-recht]").forEach(a=>a.textContent=TXT[LANG][a.dataset.recht]);
   if(document.body.classList.contains("menu-offen")){menuKnopf.textContent=MENU[LANG][1];}
   else menuKnopf.textContent=MENU[LANG][0];
-  kopfInvers();rechtInvers();
+  kopfInvers();
   baueHome();baueInfo();
   requestAnimationFrame(()=>{hVermessen();home.start();hSkalieren();hZaehlen();});
   if(document.body.dataset.ansicht==="projekt")route(true);
