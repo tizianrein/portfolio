@@ -609,10 +609,23 @@
   }
   body[data-ansicht="info"] .zaehler{display:none}
   /* Impressum und Datenschutz: am Rechner klein unten rechts, auf dem Telefon
-     im Menü. Auf der Info-Seite stehen sie bei den Links. Weißer Grund, damit
-     sie auf jedem Bild lesbar bleiben. */
-  .recht{position:fixed;z-index:21;right:0;bottom:0;display:flex;gap:1em;padding:5px var(--rand) 8px 10px;font-size:var(--klein);line-height:1.25;background:var(--paper)}
-  body[data-ansicht="info"] .recht{display:none}
+     im Menü. Auf der Info-Seite stehen sie bei den Links. Ohne Kasten: wie beim
+     Zähler kehrt die Schrift das Bild dahinter um. Der Weichzeichner mittelt
+     den Grund, damit sie auch auf unruhigen Bildern lesbar bleibt. */
+  .recht{position:fixed;z-index:21;right:0;bottom:0;display:flex;gap:.9em;padding:6px var(--rand) 8px;font-size:12px;line-height:1.25}
+  .recht::before{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    -webkit-backdrop-filter:blur(8px) grayscale(1) invert(1) contrast(120);
+    backdrop-filter:blur(8px) grayscale(1) invert(1) contrast(120);
+    -webkit-clip-path:url(#rechtForm);clip-path:url(#rechtForm);
+  }
+  .recht a,.recht a:hover{color:transparent;font-style:normal}
+  .recht a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:2px}
+  @supports not ((backdrop-filter:invert(1)) or (-webkit-backdrop-filter:invert(1))){
+    .recht::before{display:none}
+    .recht a,.recht a:hover{color:var(--ink)}
+  }
+  body[data-ansicht="info"] .recht{visibility:hidden}
   .kopf .nur-mobil{display:none}
 
   /* Endlos-Streifen (Startseite und Projektseite): natives seitliches
@@ -653,7 +666,10 @@
   .dia{flex:0 0 auto;height:100%;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer}
   .dia .cap{display:flex;justify-content:space-between;gap:16px;padding:0 0 6px;white-space:nowrap;overflow:hidden;flex-shrink:0}
   .dia .cap .l{overflow:hidden;text-overflow:ellipsis}
-  .dia .bild{height:calc(86% - 22px);position:relative;background:#fff}
+  /* min-…:0 und overflow:hidden: die Box richtet sich nur nach ihrem
+     Seitenverhältnis. Sonst wird sie beim Entladen (1×1-Platzhalter, also
+     quadratisch) größer und schiebt alles dahinter weg. */
+  .dia .bild{height:calc(86% - 22px);position:relative;background:#fff;min-width:0;min-height:0;overflow:hidden}
   /* Startseite: volle Höhe, das Skript verkleinert alles außerhalb der Mitte */
   #home .dia .bild{height:calc((86% - 22px) * .88);transform-origin:0 100%;will-change:transform}
   #home .dia{will-change:transform}
@@ -803,7 +819,7 @@
 <!-- Zähler unten in der Mitte, Farbe wird gegen das Bild dahinter invertiert -->
 <div class="zaehler" id="zaehler" aria-hidden="true"></div>
 <div class="kopf-invers" id="kopfInvers" aria-hidden="true"></div>
-<svg class="unsichtbar" width="0" height="0" aria-hidden="true"><clipPath id="kopfForm"></clipPath><clipPath id="zaehlerForm"><text id="zaehlerText" text-anchor="middle">01/12</text></clipPath></svg>
+<svg class="unsichtbar" width="0" height="0" aria-hidden="true"><clipPath id="kopfForm"></clipPath><clipPath id="rechtForm"></clipPath><clipPath id="zaehlerForm"><text id="zaehlerText" text-anchor="middle">01/12</text></clipPath></svg>
 
 <!-- Home -->
 <section class="ansicht" id="home" aria-label="Projekte">
@@ -874,7 +890,7 @@
               <div class="slide"><img width="2061" height="2576" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.10.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 9"></div>
               <div class="slide"><img width="2576" height="1718" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.11.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 10"></div>
               <div class="slide"><img width="2576" height="1717" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.12.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 11"></div>
-              <div class="slide"><img width="1536" height="1024" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.13.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 12"></div>
+              <div class="slide"><img width="1024" height="1536" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.13.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 12"></div>
               <div class="slide"><img width="1449" height="2576" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.14.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 13"></div>
               <div class="slide"><img width="1047" height="1503" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.15.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 14"></div>
               <div class="slide"><img width="2576" height="1717" loading="lazy" decoding="async" src="images/projects/Tizian-Rein-Human-Robot-Repair-025.16.jpg" alt="Human-Robot Repair — Forschung von Tizian Rein, Bild 15"></div>
@@ -1304,22 +1320,51 @@ function weich(img){
   if(img.complete&&img.naturalWidth>1)return;
   img.classList.add("laedt");
 }
+/* Vor dem Einblenden dekodieren (abseits des Hauptthreads), damit das Bild
+   beim Hereinscrollen nicht erst dann dekodiert wird und ruckelt */
 document.addEventListener("load",e=>{
   const i=e.target;
-  if(i&&i.tagName==="IMG"&&i.classList.contains("laedt")&&i.src.indexOf("data:image/gif")!==0)
-    requestAnimationFrame(()=>requestAnimationFrame(()=>i.classList.remove("laedt")));
+  if(!i||i.tagName!=="IMG"||!i.classList.contains("laedt")||i.src.indexOf("data:image/gif")===0)return;
+  const src=i.src;
+  const zeigen=()=>{
+    if(i.src!==src)return;
+    /* Außerhalb des Bildschirms ohne Überblendung: Eine laufende
+       Überblendung braucht je Bild eine eigene Grafikebene, und vorab
+       geladen werden oft viele Bilder auf einmal */
+    const r=i.getBoundingClientRect();
+    if(r.bottom<=0||r.top>=innerHeight||r.right<=0||r.left>=innerWidth){
+      i.style.transition="none";i.classList.remove("laedt");
+      getComputedStyle(i).opacity;i.style.transition="";
+      return;
+    }
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{if(i.src===src)i.classList.remove("laedt");}));
+  };
+  if(i.decode)i.decode().then(zeigen,zeigen);else zeigen();
 },true);
 document.addEventListener("error",e=>{const i=e.target;if(i&&i.tagName==="IMG")i.classList.remove("laedt");},true);
-function quellen(name,wh,handy){
+/* durchsichtiger 1×1-Platzhalter für noch nicht geladene Bilder */
+const LEER="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+function quellTeile(name,wh,handy){
   const orig=B+name,v=WEBV[name]||WEBV[decodeURIComponent(name)];
   /* Handy: bewusst klein angesetzt, damit auch bei 3-fachem Display die
      kleine Fassung genügt. Spart viel Speicher, iOS bricht sonst ab. */
   const groesse=`(max-width:759px) ${handy||"35vw"}, calc((100vh - 100px) * ${(wh[0]/wh[1]).toFixed(3)})`;
-  if(!v)return `src="${esc(orig)}"`;
+  if(!v)return {src:orig};
   const set=[];
   if(v.s)set.push(`images/web/s/${name} ${v.s[0]}w`);
   set.push(v.l?`images/web/l/${name} ${v.l[0]}w`:`${orig} ${wh[0]}w`);
-  return `src="${esc(v.l?"images/web/l/"+name:orig)}" srcset="${esc(set.join(", "))}" sizes="${groesse}"`;
+  return {src:v.l?"images/web/l/"+name:orig,srcset:set.join(", "),sizes:groesse};
+}
+function quellen(name,wh,handy){
+  const q=quellTeile(name,wh,handy);
+  return `src="${esc(q.src)}"`+(q.srcset?` srcset="${esc(q.srcset)}" sizes="${q.sizes}"`:"");
+}
+/* Für die Endlosstreifen: Die Datei setzt der Bildlader ein, sobald das
+   Bild in die Nähe kommt. Mit sofort steht sie gleich drin. */
+function quellenSpaeter(name,wh,handy,sofort){
+  const q=quellTeile(name,wh,handy);
+  return (sofort?quellen(name,wh,handy):`src="${LEER}"`+(q.srcset?` sizes="${q.sizes}"`:""))+
+    ` data-src="${esc(q.src)}"`+(q.srcset?` data-ss="${esc(q.srcset)}"`:"")+` data-k="${esc(name)}"`;
 }
 const titelbild=p=>p.imgs.find(n=>!/\.gif$/i.test(n))||p.imgs[0];
 const zwei=n=>String(n).padStart(2,"0");
@@ -1394,33 +1439,73 @@ const senkrecht=()=>HOCH.matches;
 const lage=el=>senkrecht()?el.offsetTop:el.offsetLeft;
 const groesse=el=>senkrecht()?el.offsetHeight:el.offsetWidth;
 const fenster=()=>senkrecht()?innerHeight:innerWidth;
-/* Bilder weit außerhalb des Sichtbereichs wieder entladen, damit der
-   Speicher begrenzt bleibt (der Streifen hat fünf Durchläufe). */
-const LEER="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-const sparer=("IntersectionObserver" in window)?new IntersectionObserver(es=>{
-  for(const e of es){
-    const m=e.target;
-    if(e.isIntersecting){
-      zurueckholen(m);
-    }else if(m.dataset.aus===undefined&&m.complete&&m.naturalWidth>1){
-      m.dataset.aus=m.getAttribute("src")||"";m.dataset.ss=m.getAttribute("srcset")||"";
-      m.removeAttribute("srcset");m.src=LEER;
+/* ---------- Bilder laden und entladen ----------
+   Jeder Satz steht fünfmal im Streifen. Ein Bild wird geladen, sobald
+   irgendeine seiner Kopien näher als VORLAUF an den sichtbaren Bereich
+   kommt, und zwar in allen Kopien zugleich: Der Browser dekodiert dieselbe
+   Datei nur einmal, das kostet also kaum Speicher, und nach dem
+   unsichtbaren Sprung im Endlosstreifen ist das Bild schon da.
+   Entladen wird erst, wenn keine Kopie mehr innerhalb von HALTEN liegt,
+   und mit Verzögerung, damit Hin- und Herscrollen nichts neu lädt.
+   Gemessen wird am Streifen selbst (root): Er ist ein eigener
+   Scrollbereich, ein Vorlauf am Fenster würde an seinem Rand abgeschnitten.
+   Ein ausgeblendeter Streifen (andere Seite offen) behält seine Bilder,
+   damit beim Zurückkehren nichts weiß ist. */
+const VORLAUF="150%",HALTEN="350%",ENTLADEN_NACH=1500;
+function setzeQuelle(m){
+  if(!m.dataset.src||m.getAttribute("src")===m.dataset.src)return;
+  if(m.dataset.ss)m.setAttribute("srcset",m.dataset.ss);
+  m.src=m.dataset.src;
+}
+function bildLader(streifen){
+  if(!("IntersectionObserver" in window))return null;
+  const gruppen=new Map();
+  const sichtbar=()=>streifen.getClientRects().length>0;
+  const gruppe=m=>{
+    let g=gruppen.get(m.dataset.k);
+    if(!g){g={bilder:[],nah:new Set(),halten:new Set(),geladen:false,timer:0};gruppen.set(m.dataset.k,g);}
+    return g;
+  };
+  function laden(g){
+    clearTimeout(g.timer);g.timer=0;
+    g.geladen=true;
+    for(const m of g.bilder)setzeQuelle(m);
+  }
+  function entladen(g){
+    g.geladen=false;
+    for(const m of g.bilder){
+      if(m.getAttribute("src")===LEER)continue;
+      m.classList.add("laedt");m.removeAttribute("srcset");m.src=LEER;
     }
   }
-},{rootMargin:"90% 90%"}):null;
-function zurueckholen(m){
-  if(m.dataset.aus===undefined)return;
-  m.classList.add("laedt");
-  if(m.dataset.ss)m.setAttribute("srcset",m.dataset.ss);
-  m.src=m.dataset.aus;delete m.dataset.aus;delete m.dataset.ss;
-}
-/* nach einem Sprung im Endlosstreifen die nun sichtbaren Bilder sofort zurückholen */
-function wecken(spur){
-  const H=innerHeight,W=innerWidth*1.5;
-  spur.querySelectorAll("img[data-aus]").forEach(m=>{
-    const r=m.getBoundingClientRect();
-    if(r.bottom>-H&&r.top<innerHeight+H&&r.right>-W&&r.left<innerWidth+W)zurueckholen(m);
-  });
+  function pruefen(){
+    for(const g of gruppen.values()){
+      if(g.nah.size){laden(g);continue;}
+      if(g.halten.size||!g.geladen){clearTimeout(g.timer);g.timer=0;continue;}
+      if(!g.timer)g.timer=setTimeout(()=>{
+        g.timer=0;
+        if(!g.halten.size&&!g.nah.size&&sichtbar())entladen(g);
+      },ENTLADEN_NACH);
+    }
+  }
+  const beobachter=(rand,menge)=>new IntersectionObserver(es=>{
+    for(const e of es){const g=gruppen.get(e.target.dataset.k);if(!g)continue;
+      if(e.isIntersecting)g[menge].add(e.target);else g[menge].delete(e.target);}
+    pruefen();
+  },{root:streifen,rootMargin:`${rand} ${rand}`});
+  const nahIO=beobachter(VORLAUF,"nah"),haltenIO=beobachter(HALTEN,"halten");
+  return {
+    beobachte(m){
+      const g=gruppe(m);g.bilder.push(m);
+      if(m.getAttribute("src")===m.dataset.src)g.geladen=true;
+      nahIO.observe(m);haltenIO.observe(m);
+    },
+    leeren(){
+      nahIO.disconnect();haltenIO.disconnect();
+      for(const g of gruppen.values())clearTimeout(g.timer);
+      gruppen.clear();
+    }
+  };
 }
 function endlos(streifen,spur,opt){
   const KOPIEN=opt.kopien||5,MITTE=(KOPIEN-1)/2;
@@ -1430,12 +1515,13 @@ function endlos(streifen,spur,opt){
   const maxPos=()=>senkrecht()?streifen.scrollHeight-streifen.clientHeight:streifen.scrollWidth-streifen.clientWidth;
   const rand=()=>parseFloat(getComputedStyle(spur)[senkrecht()?"paddingTop":"paddingLeft"])||0;
   const gl=gleiter({lesen:pos,setzen:setzePos,max:maxPos});
+  const lader=bildLader(streifen);
   function aufbauen(elemente){
-    if(sparer)spur.querySelectorAll("img").forEach(m=>sparer.unobserve(m));
+    if(lader)lader.leeren();
     spur.replaceChildren();
     satz=elemente.length;
     for(let k=0;k<KOPIEN;k++)elemente.forEach((mach,i)=>{const el=mach(k);el.dataset.i=i;spur.appendChild(el);});
-    if(sparer)spur.querySelectorAll("img").forEach(m=>sparer.observe(m));
+    spur.querySelectorAll("img[data-k]").forEach(m=>{if(lader)lader.beobachte(m);else setzeQuelle(m);});
   }
   const kinder=()=>spur.children;
   function satzBreite(){const c=kinder();return c[satz]?lage(c[satz])-lage(c[0]):0;}
@@ -1446,7 +1532,7 @@ function endlos(streifen,spur,opt){
     const b=basis();let d=0;
     const x=pos();
     if(x<b-W*grenze)d=W;else if(x>b+W*grenze)d=-W;
-    if(d){setzePos(x+d);if(sparer)wecken(spur);gl.verschiebe(d);if(drag)drag.links+=d;if(opt.beimSprung)opt.beimSprung(d);}
+    if(d){setzePos(x+d);gl.verschiebe(d);if(drag)drag.links+=d;if(opt.beimSprung)opt.beimSprung(d);}
   }
   let beruehrt=false;
   ["touchstart","wheel","pointerdown","keydown"].forEach(ev=>streifen.addEventListener(ev,()=>{beruehrt=true;},{passive:true}));
@@ -1605,7 +1691,7 @@ function setzeZaehler(t,neu){
   zaehlerText.setAttribute("x",zaehler.offsetWidth/2);
   zaehlerText.setAttribute("y",(fs*.93).toFixed(1));
 }
-addEventListener("resize",()=>{setzeZaehler(zaehlerText.textContent,true);kopfInvers();});
+addEventListener("resize",()=>{setzeZaehler(zaehlerText.textContent,true);kopfInvers();rechtInvers();});
 
 /* Kopfzeile mobil: aus Name und Menü-Knopf werden Textformen für den
    Ausschnitt gebaut, an genau ihrer Stelle auf dem Bildschirm. */
@@ -1613,7 +1699,15 @@ const kopfForm=document.getElementById("kopfForm");
 const SVGNS="http://www.w3.org/2000/svg";
 function kopfInvers(){
   if(!HOCH.matches){kopfForm.replaceChildren();return;}
-  const teile=[document.getElementById("kName"),document.getElementById("menuKnopf")];
+  textFormen(kopfForm,[document.getElementById("kName"),document.getElementById("menuKnopf")],0,0);
+}
+/* Impressum und Datenschutz unten rechts, nur am Rechner */
+const rechtForm=document.getElementById("rechtForm");
+function rechtInvers(){
+  const nav=document.querySelector(".recht"),n=nav.getBoundingClientRect();
+  textFormen(rechtForm,nav.children,n.left,n.top);
+}
+function textFormen(form,teile,x0,y0){
   const neu=[];
   for(const el of teile){
     let g=el.querySelector(".grund");
@@ -1622,14 +1716,14 @@ function kopfInvers(){
     if(!r.width)continue;
     const t=document.createElementNS(SVGNS,"text");
     t.textContent=el.textContent;
-    t.setAttribute("x",r.left.toFixed(1));t.setAttribute("y",b.top.toFixed(1));
+    t.setAttribute("x",(r.left-x0).toFixed(1));t.setAttribute("y",(b.top-y0).toFixed(1));
     t.setAttribute("font-size",getComputedStyle(el).fontSize);
     t.setAttribute("font-family",'"Times New Roman",Times,serif');
     neu.push(t);
   }
-  kopfForm.replaceChildren(...neu);
+  form.replaceChildren(...neu);
 }
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>kopfInvers());
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{kopfInvers();rechtInvers();});
 
 function hZaehlen(){
   if(document.body.dataset.ansicht!=="home")return;
@@ -1669,7 +1763,7 @@ function baueHome(){
     const sofort=k===2&&i<3;
     const d=document.createElement("a");d.className="dia";d.href=projektLink(p);d.dataset.p=i;
     d.innerHTML=`<div class="cap klein"><span class="l">${esc(TITEL(p))}, ${JAHR(p)}</span></div>`+
-      `<div class="bild" style="aspect-ratio:${wh[0]} / ${wh[1]}${platz(name)}"><img ${quellen(name,wh,"48vw")} width="${wh[0]}" height="${wh[1]}" alt="${esc(TITEL(p))}" loading="${sofort?"eager":"lazy"}"${sofort&&i===0?' fetchpriority="high"':""} decoding="async" draggable="false"></div>`;
+      `<div class="bild" style="aspect-ratio:${wh[0]} / ${wh[1]}${platz(name)}"><img ${quellenSpaeter(name,wh,"48vw",sofort)} width="${wh[0]}" height="${wh[1]}" alt="${esc(TITEL(p))}"${sofort&&i===0?' fetchpriority="high"':""} decoding="async" draggable="false"></div>`;
     d.addEventListener("click",e=>{if(home.gezogen())e.preventDefault();});
     weich(d.querySelector("img"));
     return d;
@@ -1726,7 +1820,7 @@ function zeigeProjekt(p){
       ?`<video src="${esc(b.video)}#t=0.1" poster="${esc(b.poster)}" controls muted loop playsinline preload="metadata"></video>`
       :b.anim
       ?`<video class="anim" src="${esc(b.anim)}" data-gif="${esc(b.src)}" muted loop playsinline disablepictureinpicture preload="${k===2?"metadata":"none"}"></video>`
-      :`<img ${quellen(b.name,b.wh)} width="${b.wh[0]}" height="${b.wh[1]}" alt="${esc(TITEL(p))}, ${j+1}" loading="${k===2&&j<2?"eager":"lazy"}" decoding="async" draggable="false">`;
+      :`<img ${quellenSpaeter(b.name,b.wh,"",k===2&&j<2)} width="${b.wh[0]}" height="${b.wh[1]}" alt="${esc(TITEL(p))}, ${j+1}" decoding="async" draggable="false">`;
     d.innerHTML=
       `<div class="bild" style="aspect-ratio:${b.wh[0]} / ${b.wh[1]}${b.name?platz(b.name):""}">${medium}</div>`;
     weich(d.querySelector("img"));
@@ -1821,7 +1915,7 @@ function sprache(){
   document.querySelectorAll("[data-recht]").forEach(a=>a.textContent=TXT[LANG][a.dataset.recht]);
   if(document.body.classList.contains("menu-offen")){menuKnopf.textContent=MENU[LANG][1];}
   else menuKnopf.textContent=MENU[LANG][0];
-  kopfInvers();
+  kopfInvers();rechtInvers();
   baueHome();baueInfo();
   requestAnimationFrame(()=>{hVermessen();home.start();hSkalieren();hZaehlen();});
   if(document.body.dataset.ansicht==="projekt")route(true);
